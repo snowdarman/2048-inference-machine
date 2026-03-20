@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>2048</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1>2048</h1>
+<div class="howto">
+
+    <div class="howto-header" onclick="toggleHowto()">
+        ▼ ゲームの説明（クリックで閉じる）
+    </div>
+
+    <div id="howto-body" class="howto-body open">
+
+        <p>
+        矢印キーまたはボタンで、すべてのパネルを上下左右にスライドさせます。<br>
+        同じ数字のパネル同士がぶつかると、合体して2倍の数字になります。
+        </p>
+
+        <!-- イラスト -->
+        <div class="howto-illust">
+
+            <div class="row">
+                <span>2</span><span>2</span><span> </span><span> </span>
+            </div>
+            <div class="arrow">↓ スライド</div>
+            <div class="row">
+                <span>4</span><span> </span><span> </span><span> </span>
+            </div>
+
+        </div>
+
+        <p>
+        すべてのパネルは同時に動き、壁や他のパネルにぶつかるまで移動します。<br>
+        1回の操作で同じパネルは1回だけ合体します。
+        </p>
+
+        <p>
+        新しいパネル（2 または 4）は、空いているマスに出現します。<br>
+        パネルが動かせなくなるとゲームオーバーです。
+        </p>
+
+        <p>
+        AIモードでは自動でプレイされます。<br>
+        パラメータを調整してAIの挙動を観察することもできます。
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="container">
+
+    <!-- 左：ゲームボード -->
+    <div class="left">
+    <div id="score">Score: 0</div>
+    <div id="board"></div>
+    </div>
+
+    <!-- 右：パラメータ -->
+    <div class="right">
+        <h2>AI パラメータ</h2>
+
+        <div class="param">
+            <label>空きパネル重視 係数</label>
+            <input type="range" id="empty" min="0" max="1000" value="300">
+            <div class="param-value" id="emptyVal">300</div>
+        </div>
+
+        <div class="param">
+            <label>並び順重視 係数</label>
+            <input type="range" id="mono" min="0" max="100" value="10">
+            <div class="param-value" id="monoVal">10</div>
+        </div>
+
+        <div class="param">
+            <label>大きいパネルを角に 係数</label>
+            <input type="range" id="slidermaxTile" min="0" max="2000" value="1000">
+            <div class="param-value" id="maxTileVal">1000</div>
+        </div>
+
+    </div>
+
+</div>
+
+
+<p>矢印キーで操作</p>
+<div class="controls">
+
+    <div class="manual">
+        <div><button onclick="moveUp()">up</button></div>
+        <div>
+            <button onclick="moveLeft()">left</button>
+            <button onclick="moveRight()">right</button>
+        </div>
+        <div><button onclick="moveDown()">down</button></div>
+    </div>
+
+    <div class="ai">
+        <button onclick="startAI()">AI start</button>
+        <button onclick="stopAI()">AI stop</button>
+        <button onclick="init()">New Game</button>
+    </div>
+</div>
+<div id="gameLog" class="gameLog"></div>
+
+<script src="game.js"></script>
+</body>
+</html>
